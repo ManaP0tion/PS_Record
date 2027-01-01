@@ -1,0 +1,30 @@
+T = int(input())
+
+dx = [0, 0, -1, 1]
+dy = [-1, 1, 0, 0]
+
+# 대각선
+diag_x = [-1, 1, -1, 1]
+diag_y = [-1, -1, 1, 1]
+
+def spray(x, y, dir_x, dir_y):
+    total = grid[y][x]
+    for d in range(4):
+        for k in range(1, M):
+            nx = x + dir_x[d] * k
+            ny = y + dir_y[d] * k
+            if 0 <= nx < N and 0 <= ny < N:
+                total += grid[ny][nx]
+    return total
+
+# input
+for tc in range(1, T+1):
+    ans = 0
+    N, M = map(int, input().split())
+    grid = [list(map(int, input().split())) for _ in range(N)]
+
+    for y in range(N):
+        for x in range(N):
+            ans = max(ans, spray(x, y, dx, dy), spray(x, y, diag_x, diag_y))
+    
+    print(f"#{tc} {ans}")
